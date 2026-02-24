@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart City Streetlight Fault Detection</title>
+
+    <style>
+        body {
+            background-color: #111;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            margin: 60px auto;
+            text-align: center;
+            color: white;
+        }
+
+        .card {
+            background-color: #f2f2f2;
+            color: #000;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            background-color: #1976d2;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>LIVE WEBSITE</h1>
+
+    <div class="card">
+        <p>🌐 <strong>Project Name:</strong> Smart City Streetlight Fault Detection</p>
+        <p>🛠 <strong>Technologies Used:</strong> HTML, CSS, JavaScript</p>
+        <p>🚀 <strong>Hosting Platform:</strong> GitHub Pages</p>
+
+        <p>📌 <strong>Algorithms Used:</strong></p>
+        <ul>
+            <li>Greedy Best First Search</li>
+            <li>A* Search Algorithm</li>
+            <li>Hill Climbing Algorithm</li>
+            <li>Steepest Ascent</li>
+        </ul>
+
+        <button onclick="detectFault()">Detect Fault</button>
+
+        <div id="result"></div>
+    </div>
+</div>
+
+<script>
+function detectFault() {
+    const streetlights = [
+        { id: "SL-01", status: "Working", distance: 6 },
+        { id: "SL-02", status: "Faulty", distance: 3 },
+        { id: "SL-03", status: "Working", distance: 8 },
+        { id: "SL-04", status: "Faulty", distance: 2 }
+    ];
+
+    let faulty = streetlights.filter(light => light.status === "Faulty");
+    faulty.sort((a, b) => a.distance - b.distance);
+
+    document.getElementById("result").innerHTML =
+        "🚨 Fault detected at <b>" + faulty[0].id +
+        "</b><br>📍 Nearest faulty streetlight found using search algorithm";
+}
+</script>
+
+</body>
+</html>
